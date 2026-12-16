@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T11:47:28Z",
+  "generatedAt": "2026-12-16T21:12:34Z",
   "sources": {
     "profile": {
       "status": "ok",
@@ -7,7 +7,7 @@
         "https://api.github.com/users/md-mahfujur-rahman-sujel",
         "https://api.github.com/users/md-mahfujur-rahman-sujel/repos?type=owner&per_page=100&sort=full_name"
       ],
-      "fetchedAt": "2026-12-16T11:47:28Z",
+      "fetchedAt": "2026-12-16T21:12:34Z",
       "errors": []
     },
     "contributions": {
@@ -15,7 +15,7 @@
       "urls": [
         "https://api.github.com/graphql"
       ],
-      "fetchedAt": "2026-12-16T11:47:28Z",
+      "fetchedAt": "2026-12-16T21:12:34Z",
       "errors": [],
       "selected": "https://api.github.com/graphql",
       "asOf": "2026-12-16"
@@ -32,7 +32,7 @@
         "https://api.github.com/repos/md-mahfujur-rahman-sujel/TeleLink/languages",
         "https://api.github.com/repos/md-mahfujur-rahman-sujel/Unrot/languages"
       ],
-      "fetchedAt": "2026-12-16T11:47:28Z",
+      "fetchedAt": "2026-12-16T21:12:34Z",
       "errors": []
     },
     "repos": {
@@ -43,7 +43,7 @@
         "https://api.github.com/repos/md-mahfujur-rahman-sujel/Unrot",
         "https://api.github.com/repos/masum-mir/Oppzy"
       ],
-      "fetchedAt": "2026-12-16T11:47:28Z",
+      "fetchedAt": "2026-12-16T21:12:34Z",
       "errors": []
     },
     "events": {
@@ -51,7 +51,7 @@
       "urls": [
         "https://api.github.com/users/md-mahfujur-rahman-sujel/events/public?per_page=100"
       ],
-      "fetchedAt": "2026-12-16T11:47:28Z",
+      "fetchedAt": "2026-12-16T21:12:34Z",
       "errors": [],
       "coverage": "Public events only; GitHub REST limits history to 300 events / 90 days"
     }
@@ -1988,27 +1988,6 @@
       "type": "push",
       "at": "2026-11-16T13:56:14Z",
       "repo": "hadiulalamhredoy/University-Intelligent-Timetable-Generator-",
-      "summary": "Pushed to main"
-    },
-    {
-      "id": "27313458752",
-      "type": "push",
-      "at": "2026-11-15T17:18:22Z",
-      "repo": "md-mahfujur-rahman-sujel/Game-Idea",
-      "summary": "Pushed to main"
-    },
-    {
-      "id": "27311559680",
-      "type": "push",
-      "at": "2026-11-15T17:00:03Z",
-      "repo": "md-mahfujur-rahman-sujel/Game-Idea",
-      "summary": "Pushed to main"
-    },
-    {
-      "id": "27310739633",
-      "type": "push",
-      "at": "2026-11-15T16:52:15Z",
-      "repo": "md-mahfujur-rahman-sujel/Game-Idea",
       "summary": "Pushed to main"
     },
     {
