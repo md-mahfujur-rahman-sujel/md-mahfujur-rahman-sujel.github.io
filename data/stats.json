@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T10:46:28Z",
+  "generatedAt": "2026-12-25T18:48:47Z",
   "sources": {
     "profile": {
       "status": "ok",
@@ -7,7 +7,7 @@
         "https://api.github.com/users/md-mahfujur-rahman-sujel",
         "https://api.github.com/users/md-mahfujur-rahman-sujel/repos?type=owner&per_page=100&sort=full_name"
       ],
-      "fetchedAt": "2026-12-25T10:46:28Z",
+      "fetchedAt": "2026-12-25T18:48:47Z",
       "errors": []
     },
     "contributions": {
@@ -15,7 +15,7 @@
       "urls": [
         "https://api.github.com/graphql"
       ],
-      "fetchedAt": "2026-12-25T10:46:28Z",
+      "fetchedAt": "2026-12-25T18:48:47Z",
       "errors": [],
       "selected": "https://api.github.com/graphql",
       "asOf": "2026-12-25"
@@ -32,7 +32,7 @@
         "https://api.github.com/repos/md-mahfujur-rahman-sujel/TeleLink/languages",
         "https://api.github.com/repos/md-mahfujur-rahman-sujel/Unrot/languages"
       ],
-      "fetchedAt": "2026-12-25T10:46:28Z",
+      "fetchedAt": "2026-12-25T18:48:47Z",
       "errors": []
     },
     "repos": {
@@ -43,7 +43,7 @@
         "https://api.github.com/repos/md-mahfujur-rahman-sujel/Unrot",
         "https://api.github.com/repos/masum-mir/Oppzy"
       ],
-      "fetchedAt": "2026-12-25T10:46:28Z",
+      "fetchedAt": "2026-12-25T18:48:47Z",
       "errors": []
     },
     "events": {
@@ -51,7 +51,7 @@
       "urls": [
         "https://api.github.com/users/md-mahfujur-rahman-sujel/events/public?per_page=100"
       ],
-      "fetchedAt": "2026-12-25T10:46:28Z",
+      "fetchedAt": "2026-12-25T18:48:47Z",
       "errors": [],
       "coverage": "Public events only; GitHub REST limits history to 300 events / 90 days"
     }
@@ -65,17 +65,17 @@
   },
   "contributions": {
     "asOf": "2026-12-25",
-    "total": 162,
+    "total": 171,
     "windowDays": 364,
-    "activeDays": 43,
+    "activeDays": 44,
     "peak": {
       "date": "2026-11-15",
       "count": 19
     },
     "currentStreak": {
-      "days": 1,
+      "days": 2,
       "from": "2026-12-24",
-      "to": "2026-12-24"
+      "to": "2026-12-25"
     },
     "longestStreak": {
       "days": 31,
@@ -1537,7 +1537,7 @@
       },
       {
         "date": "2026-12-25",
-        "count": 0
+        "count": 9
       }
     ],
     "weeks": [
@@ -1747,11 +1747,11 @@
       },
       {
         "start": "2026-12-19",
-        "count": 3
+        "count": 12
       }
     ],
     "types": {
-      "commits": 149,
+      "commits": 158,
       "issues": 0,
       "pullRequests": 2,
       "codeReviews": 0
@@ -1760,38 +1760,38 @@
   "languages": [
     {
       "name": "JavaScript",
-      "pct": 27.8
+      "pct": 29.75
     },
     {
       "name": "Kotlin",
-      "pct": 27.66
+      "pct": 26.84
     },
     {
       "name": "HTML",
-      "pct": 22.21
+      "pct": 21.55
     },
     {
       "name": "TypeScript",
-      "pct": 17.95
+      "pct": 17.42
     },
     {
       "name": "CSS",
-      "pct": 2.96
+      "pct": 3.11
     },
     {
       "name": "Python",
-      "pct": 1.34
+      "pct": 1.27
     },
     {
       "name": "PowerShell",
-      "pct": 0.07
+      "pct": 0.06
     },
     {
       "name": "Java",
       "pct": 0.0
     }
   ],
-  "bytesTotal": 8334125,
+  "bytesTotal": 8589016,
   "repos": [
     {
       "name": "TeleLink",
@@ -1843,6 +1843,20 @@
     }
   ],
   "events": [
+    {
+      "id": "31276724283",
+      "type": "push",
+      "at": "2026-12-25T11:31:07Z",
+      "repo": "md-mahfujur-rahman-sujel/Game-Idea",
+      "summary": "Pushed to main"
+    },
+    {
+      "id": "31272913762",
+      "type": "push",
+      "at": "2026-12-25T10:59:12Z",
+      "repo": "md-mahfujur-rahman-sujel/md-mahfujur-rahman-sujel.github.io",
+      "summary": "Pushed to main"
+    },
     {
       "id": "29478556956",
       "type": "push",
