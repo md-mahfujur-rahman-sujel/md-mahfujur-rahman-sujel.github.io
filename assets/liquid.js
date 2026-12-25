@@ -23,8 +23,8 @@
     if (meta) meta.setAttribute("content", THEME_COLOR[theme]);
     if (themeToggle) {
       var next = theme === "light" ? "dark" : "light";
+      /* the label already names the action, so no aria-pressed: a label that flips AND a pressed state would be announced twice */
       themeToggle.setAttribute("aria-label", "Switch to " + next + " theme");
-      themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
     }
     if (save) { try { localStorage.setItem("sujel-theme", theme); } catch (e) { /* storage may be blocked */ } }
   }
@@ -115,7 +115,9 @@
 
       if (scene && !reduced()) {
         var max = Math.max(1, document.documentElement.scrollHeight - vh);
-        scene.style.setProperty("--sy", Math.min(1, y / max).toFixed(3));
+        var p = Math.min(1, y / max).toFixed(3);
+        scene.style.setProperty("--sy", p);
+        root.style.setProperty("--sp", p); /* drives the scroll-progress line */
       }
     });
   }
@@ -137,18 +139,6 @@
     goTo(a.getAttribute("data-view"));
   });
 
-  /* 1-5 jump to a section, T toggles the theme (not while typing). Arrow keys keep scrolling normally. */
-  document.addEventListener("keydown", function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (e.key.toLowerCase() === "t") {
-      applyTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light", true);
-      return;
-    }
-    if (e.key >= "1" && e.key <= "5") goTo(VIEWS[+e.key - 1]);
-  });
-
   /* ---------------- scroll reveal: fade + rise + blur-in ---------------- */
   var REVEAL = ".stage,.head,.about .lead,.loop li,.about .panel,.card,.stat,.stats-2 .panel,.cc,.foot";
   function initReveal() {
@@ -159,7 +149,7 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }); /* px, not %: on tall screens 6% exceeded the space under the footer, so it never appeared */
     els.forEach(function (el) {
       var k = parents.indexOf(el.parentNode);
       if (k < 0) { parents.push(el.parentNode); counts.push(0); k = parents.length - 1; }
@@ -210,8 +200,10 @@
 
   function countUp() {
     [].forEach.call(document.querySelectorAll("#stats [data-stat]"), function (el) {
-      var target = Number(el.getAttribute("data-target"));
-      if (!isFinite(target) || reduced()) return;
+      var raw = el.getAttribute("data-target");
+      var target = Number(raw);
+      /* no data-target yet (stats.json not loaded, or it failed): keep the number in the markup instead of counting it down to 0 */
+      if (raw === null || !isFinite(target) || reduced()) return;
       var t0 = performance.now(), dur = 1100;
       (function tick(now) {
         var k = Math.min(1, (now - t0) / dur);
@@ -312,16 +304,21 @@
       if (c) show(c); else hide();
     });
     document.addEventListener("pointerdown", function (e) { if (!heat.contains(e.target)) hide(); });
-    window.addEventListener("scroll", hide, { passive: true });
+    window.addEventListener("scroll", hide, { passive: true, capture: true }); /* capture: swiping the calendar scrolls its wrapper, and that event does not bubble */
   }
 
-  var TYPE_LABEL = { push: "PUSH", create: "NEW", delete: "DEL", pull_request: "PR", watch: "STAR", member: "TEAM", public: "OPEN" };
+  var TYPE_LABEL = { push: "PUSH", create: "NEW", delete: "DEL", pull_request: "PR", watch: "STAR", member: "TEAM", public: "OPEN",
+    fork: "FORK", release: "REL", issues: "ISSUE", issue_comment: "NOTE", commit_comment: "NOTE", pull_request_review: "PR", pull_request_review_comment: "PR" };
 
   function buildFeed(events) {
     var feed = document.getElementById("feed");
     if (!feed || !events || !events.length) return;
     feed.textContent = "";
-    events.slice(0, 5).forEach(function (ev) {
+    /* one row per repository (its newest event) and three rows in all, matching the CSS: a run of pushes to one repo used to fill the whole list */
+    events.filter(function (ev, i) {
+      for (var k = 0; k < i; k++) if (events[k].repo === ev.repo) return false;
+      return true;
+    }).slice(0, 3).forEach(function (ev) {
       var li = document.createElement("li");
       var t = document.createElement("span"); t.className = "t"; t.textContent = TYPE_LABEL[ev.type] || String(ev.type || "").toUpperCase().slice(0, 5);
       var s = document.createElement("span"); s.className = "s"; s.textContent = String(ev.repo || "").split("/").pop();
@@ -374,7 +371,7 @@
     document.head.appendChild(script);
   }
 
-  /* ---------------- arc reactor: powers on when clicked / tapped (or P), off again on the next press ---------------- */
+  /* ---------------- arc reactor: powers on when clicked / tapped, off again on the next press ---------------- */
   function initReactor() {
     var rx = document.querySelector(".rx");
     var hit = document.querySelector(".rx-hit");
@@ -411,12 +408,6 @@
       stage.addEventListener("touchend", rest, { passive: true });
       stage.addEventListener("touchcancel", rest, { passive: true });
     }
-    document.addEventListener("keydown", function (e) {
-      if ((e.key !== "p" && e.key !== "P") || e.ctrlKey || e.metaKey || e.altKey) return;
-      var t = e.target;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      toggle();
-    });
   }
 
   /* ---------------- CV viewer: modal on desktop; phones and no-JS fall back to a new tab ---------------- */

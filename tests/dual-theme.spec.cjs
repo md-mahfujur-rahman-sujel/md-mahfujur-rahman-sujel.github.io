@@ -16,7 +16,7 @@ test('first paint follows a saved theme before deferred scripts run', async ({ p
   await expect(page.locator('.theme-toggle')).toHaveAttribute('aria-label', 'Switch to light theme');
 });
 
-test('theme choice toggles by button and T, persists, and follows system until manually changed', async ({ page }) => {
+test('theme choice toggles by button, persists, and follows system until manually changed', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
@@ -24,7 +24,7 @@ test('theme choice toggles by button and T, persists, and follows system until m
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.keyboard.press('t');
+  await page.locator('.theme-toggle').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   expect(await page.evaluate(() => localStorage.getItem('sujel-theme'))).toBe('light');
 });

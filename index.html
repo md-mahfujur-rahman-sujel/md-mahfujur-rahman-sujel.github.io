@@ -46,8 +46,8 @@
     <a href="#contact" data-view="contact">Contact</a>
   </nav>
   <div class="top-actions">
-    <button class="sound-toggle" type="button" aria-label="Turn sound effects on" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4Z"/><path class="sw" d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="sx" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
-    <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></g><path class="i-moon" d="M20 14.2A8 8 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg></button>
+    <button class="sound-toggle" type="button" aria-label="Sound effects" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4Z"/><path class="sw" d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="sx" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+    <button class="theme-toggle" type="button" aria-label="Switch to light theme" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></g><path class="i-moon" d="M20 14.2A8 8 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg></button>
     <a class="btn white sm" href="#contact" data-view="contact">Say hello</a>
   </div>
 </header>
@@ -113,14 +113,9 @@
         <div class="obj o-orb" style="--d:14"><span class="float"><span class="globe"><i class="g-core"></i><span class="g-spin"><i class="g-m" style="--r:0deg"></i><i class="g-m" style="--r:30deg"></i><i class="g-m" style="--r:60deg"></i><i class="g-m" style="--r:90deg"></i><i class="g-m" style="--r:120deg"></i><i class="g-m" style="--r:150deg"></i><i class="g-l" style="--y:0;--k:1"></i><i class="g-l" style="--y:-43;--k:.82"></i><i class="g-l" style="--y:43;--k:.82"></i><b class="g-n" style="--a:20deg;--b:30deg"></b><b class="g-n" style="--a:80deg;--b:-28deg"></b><b class="g-n" style="--a:140deg;--b:12deg"></b><b class="g-n" style="--a:200deg;--b:40deg"></b><b class="g-n" style="--a:260deg;--b:-18deg"></b><b class="g-n" style="--a:320deg;--b:22deg"></b><b class="g-n" style="--a:50deg;--b:-50deg"></b></span></span></span></div>
         <div class="obj o-s1" style="--d:22"><span class="float"><span class="mchip"><i class="mc-pins"></i><i class="mc-die"></i></span></span></div>
         <div class="obj o-s2" style="--d:18"><span class="float"><span class="hexchip"><span>&lt;/&gt;</span></span></span></div>
-        <div class="obj o-cube" style="--d:10"><span class="float"><span class="cubewrap"><i class="core"></i><span class="cube"><b></b><b></b><b></b><b></b><b></b><b></b></span></span></span></div>
         <div class="obj o-ring" style="--d:16"><span class="float"><span class="hud"><i class="h-t"></i><i class="h-d"></i><i class="h-s"></i><i class="h-c"></i></span></span></div>
         <div class="obj o-t1" style="--d:20"><span class="float"><span class="tile glass"><b data-stat="projects">4</b><span class="label">projects</span></span></span></div>
-        <div class="obj o-t2" style="--d:12"><span class="float"><span class="tile glass"><b data-stat="streak">25</b><span class="label">day streak</span></span></span></div>
-        <div class="obj o-c1" style="--d:24"><span class="float"><span class="chip glass">React · TypeScript</span></span></div>
-        <div class="obj o-c2" style="--d:16"><span class="float"><span class="chip glass">Kotlin · Android</span></span></div>
-        <div class="obj o-c3" style="--d:20"><span class="float"><span class="chip glass">Spring Boot · MySQL</span></span></div>
-        <div class="obj o-c4" style="--d:18"><span class="float"><span class="chip glass">Figma · UI/UX</span></span></div>
+        <div class="obj o-t2" style="--d:12"><span class="float"><span class="tile glass"><b data-stat="streak">30</b><span class="label">day streak</span></span></span></div>
       </div>
     </div>
   </section>
@@ -131,39 +126,47 @@
     <header class="head">
       <p class="label">Selected work</p>
       <h2 id="work-h">Four things I've built</h2>
-      <p class="lead">Each one opens its repository on GitHub.</p>
+      <p class="lead">Open a project for the details, screenshots and its GitHub repository.</p>
     </header>
     <div class="cards">
       <a class="card glass tilt" href="https://github.com/md-mahfujur-rahman-sujel/TeleLink" target="_blank" rel="noopener noreferrer" style="--c1:#4FD8FF;--c2:#4C7DFF">
-        <i class="gem t g-wave" aria-hidden="true"><span class="w"><b></b><b></b><b></b><b class="d"></b></span></i>
-        <span class="tag">Android · local network</span>
-        <h3>TeleLink</h3>
-        <p>Local-network phone-to-TV remote system for Android TV, with pairing, navigation, keyboard and media controls.</p>
-        <span class="chips"><span class="chip glass">Android</span><span class="chip glass">Kotlin</span></span>
+        <span class="card-shot logo" style="--shot-bg:#0B1226"><img src="assets/projects/telelink.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></span>
+        <span class="card-body">
+          <span class="tag">Android · local network</span>
+          <h3>TeleLink</h3>
+          <p>Local-network phone-to-TV remote system for Android TV, with pairing, navigation, keyboard and media controls.</p>
+          <span class="chips"><span class="chip glass">Android</span><span class="chip glass">Kotlin</span></span>
+        </span>
         <span class="ico glass go" aria-hidden="true">↗</span>
       </a>
       <a class="card glass tilt" href="https://github.com/md-mahfujur-rahman-sujel/Apex-Arcade" target="_blank" rel="noopener noreferrer" style="--c1:#D46BFF;--c2:#6C4CFF">
-        <i class="gem t g-cube" aria-hidden="true"><span class="w"><b></b><b></b><b></b><b></b><b></b><b></b></span></i>
-        <span class="tag">Web · game hub</span>
-        <h3>Apex Arcade</h3>
-        <p>Browser arcade with 50 games, previews, favorites, play history and shareable score cards.</p>
-        <span class="chips"><span class="chip glass">React</span><span class="chip glass">TypeScript</span><span class="chip glass">PWA</span></span>
+        <span class="card-shot logo" style="--shot-bg:#0B1226"><img src="assets/projects/apex-arcade.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></span>
+        <span class="card-body">
+          <span class="tag">Web · game hub</span>
+          <h3>Apex Arcade</h3>
+          <p>Browser arcade with 50 games, previews, favorites, play history and shareable score cards.</p>
+          <span class="chips"><span class="chip glass">React</span><span class="chip glass">TypeScript</span><span class="chip glass">PWA</span></span>
+        </span>
         <span class="ico glass go" aria-hidden="true">↗</span>
       </a>
       <a class="card glass tilt" href="https://github.com/md-mahfujur-rahman-sujel/Unrot" target="_blank" rel="noopener noreferrer" style="--c1:#5BF0C5;--c2:#2F8CFF">
-        <i class="gem t g-timer" aria-hidden="true"><span class="w"><b class="tr"></b><b class="ar"></b><b class="tk"></b><b class="d"></b></span></i>
-        <span class="tag">Android · focus</span>
-        <h3>Unrot</h3>
-        <p>Locks distracting apps behind a focus timer; earn time back with math challenges.</p>
-        <span class="chips"><span class="chip glass">Android</span><span class="chip glass">Kotlin</span><span class="chip glass">Product design</span></span>
+        <span class="card-shot logo" style="--shot-bg:#0B1226"><img src="assets/projects/unrot.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></span>
+        <span class="card-body">
+          <span class="tag">Android · focus</span>
+          <h3>Unrot</h3>
+          <p>Locks distracting apps behind a focus timer; earn time back with math challenges.</p>
+          <span class="chips"><span class="chip glass">Android</span><span class="chip glass">Kotlin</span><span class="chip glass">Product design</span></span>
+        </span>
         <span class="ico glass go" aria-hidden="true">↗</span>
       </a>
       <a class="card glass tilt" href="https://github.com/masum-mir/Oppzy" target="_blank" rel="noopener noreferrer" style="--c1:#FFB36B;--c2:#FF5CA8">
-        <i class="gem t g-nodes" aria-hidden="true"><span class="w"><b class="o" style="--a:0deg;--t:6s"><i></i></b><b class="o" style="--a:60deg;--t:9s"><i></i></b><b class="o" style="--a:120deg;--t:12s"><i></i></b></span></i>
-        <span class="tag">Web · team project</span>
-        <h3>Oppzy</h3>
-        <p>Internship and research matching platform, built as a team project with Spring Boot.</p>
-        <span class="chips"><span class="chip glass">Spring Boot</span><span class="chip glass">React</span><span class="chip glass">MySQL</span></span>
+        <span class="card-shot logo" style="--shot-bg:#0B1226"><img src="assets/projects/oppzy.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></span>
+        <span class="card-body">
+          <span class="tag">Web · team project</span>
+          <h3>Oppzy</h3>
+          <p>Internship and research matching platform, built as a team project with Spring Boot.</p>
+          <span class="chips"><span class="chip glass">Spring Boot</span><span class="chip glass">React</span><span class="chip glass">MySQL</span></span>
+        </span>
         <span class="ico glass go" aria-hidden="true">↗</span>
       </a>
     </div>
@@ -184,11 +187,11 @@
         <p class="label">Stack</p>
         <h3 id="stack-h">Tools in rotation</h3>
         <div class="group">
-          <p class="label"><b>07</b> Frontend</p>
+          <p class="label"><b>01</b> Frontend</p>
           <div class="chips"><span class="chip glass">JavaScript</span><span class="chip glass">TypeScript</span><span class="chip glass">React</span><span class="chip glass">HTML</span><span class="chip glass">CSS</span><span class="chip glass">Bootstrap</span><span class="chip glass">Figma</span></div>
         </div>
         <div class="group">
-          <p class="label"><b>08</b> Backend + tools</p>
+          <p class="label"><b>02</b> Backend + tools</p>
           <div class="chips"><span class="chip glass">Java</span><span class="chip glass">Spring Boot</span><span class="chip glass">MySQL</span><span class="chip glass">Kotlin</span><span class="chip glass">Git</span><span class="chip glass">GitHub</span><span class="chip glass">Android Studio</span><span class="chip glass">UI/UX</span></div>
         </div>
       </aside>
@@ -208,9 +211,9 @@
       <h2 id="stats-h">Shipping, in numbers</h2>
     </header>
     <div class="stat-grid">
-      <div class="stat glass"><span class="label">Contributions</span><b data-stat="total">136</b><span class="cap">last 12 months</span></div>
-      <div class="stat glass"><span class="label">Active days</span><b data-stat="active">30</b><span class="cap">days with activity</span></div>
-      <div class="stat glass"><span class="label">Current streak</span><b data-stat="streak">25</b><span class="cap">days in a row</span></div>
+      <div class="stat glass"><span class="label">Contributions</span><b data-stat="total">151</b><span class="cap">last 12 months</span></div>
+      <div class="stat glass"><span class="label">Active days</span><b data-stat="active">35</b><span class="cap">days with activity</span></div>
+      <div class="stat glass"><span class="label">Current streak</span><b data-stat="streak">30</b><span class="cap">days in a row</span></div>
       <div class="stat glass"><span class="label">Best day</span><b data-stat="peak">19</b><span class="cap">most in one day</span></div>
     </div>
     <div class="stats-2">
@@ -225,7 +228,6 @@
         </div>
       </div>
       <div class="panel glass">
-        <i class="gem t g-wave" aria-hidden="true" style="--c1:#4FD8FF;--c2:#4C7DFF"><span class="w"><b></b><b></b><b></b><b class="d"></b></span></i>
         <p class="label">Recent activity</p>
         <h3>Latest pushes</h3>
         <ul class="feed" id="feed">

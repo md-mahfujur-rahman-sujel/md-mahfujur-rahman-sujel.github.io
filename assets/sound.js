@@ -145,6 +145,7 @@
       });
       lfo.frequency.value = 0.22; lg.gain.value = 0.004;
       lfo.connect(lg); lg.connect(g.gain);
+      g.gain.value = 0.0001; /* a gain node starts at 1: switching off before the hum began faded from full volume */
       g.gain.setValueAtTime(0.0001, t);
       g.gain.exponentialRampToValueAtTime(0.014, t + 1.4);
       lp.connect(g); g.connect(master);
@@ -208,8 +209,9 @@
     function paint() {
       if (!btn) return;
       var on = pref === "on";
+      /* aria-pressed carries the state, so the label stays constant (a label that flips plus a pressed state is announced twice) */
       btn.setAttribute("aria-pressed", on ? "true" : "false");
-      btn.setAttribute("aria-label", on ? "Turn sound effects off" : "Turn sound effects on");
+      btn.setAttribute("aria-label", "Sound effects");
     }
     if (btn) {
       btn.hidden = false;
@@ -228,12 +230,6 @@
       if (t.classList.contains("theme-toggle")) play("chime");
       else if (t.closest(".nav,.tabbar")) play("tick", VIEWS.indexOf(t.getAttribute("data-view")));
       else if (t.classList.contains("btn") || t.classList.contains("card")) play("click");
-    });
-    document.addEventListener("keydown", function (e) {
-      if ((e.key !== "t" && e.key !== "T") || e.ctrlKey || e.metaKey || e.altKey || !uiOn()) return;
-      var t = e.target;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-      play("chime");
     });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) stopHum(0.3);

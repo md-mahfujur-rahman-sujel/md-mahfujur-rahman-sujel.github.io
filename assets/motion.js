@@ -35,7 +35,7 @@
       });
 
       /* Every section: the heading eases up, and the block under it grows from slightly small as it arrives (Apple-style). */
-      gsap.utils.toArray(".head").forEach(function (el) {
+      gsap.utils.toArray(".view>.head").forEach(/* About's heading moves with its own grid, so it never slides over the paragraph beside it */function (el) {
         gsap.fromTo(el, { y: 110, scale: 0.94, transformOrigin: "0% 100%" }, {
           y: 0, scale: 1, ease: "none",
           scrollTrigger: { trigger: el, start: "top bottom", end: "top 55%", scrub: 0.8 }
