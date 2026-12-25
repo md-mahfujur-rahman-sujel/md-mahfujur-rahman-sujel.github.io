@@ -4,12 +4,11 @@
    2) Draggable 3D: spin the home globe, the contact globe and the arc reactor with a mouse or finger; they keep
       momentum and settle back. Clicking a globe gives it a spin kick and a ripple.
    Nothing here runs until the first pointer, scroll or key event, so first paint and the Lighthouse budgets are untouched.
-   Spinning is skipped under reduced motion. No dependencies, no third-party requests. */
+   Dragging is started by the visitor, so it works at both motion levels. No dependencies, no third-party requests. */
 (function () {
   "use strict";
 
   var root = document.documentElement;
-  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   var fineMQ = window.matchMedia("(hover: hover) and (pointer: fine)");
   var EVENTS = ["pointermove", "pointerdown", "touchstart", "scroll", "wheel", "keydown"];
   var started = false;
@@ -62,7 +61,7 @@
     ".pj-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}",
     ".pj-act .sp{flex:1}",
     "@media(max-width:560px){.pj{border-radius:26px}.pj-in{padding:24px 20px}.pj-top{flex-direction:column;align-items:flex-start;gap:14px}.pj-art{width:96px;height:96px}.pj-act .sp{display:none}}",
-    "@media(prefers-reduced-motion:reduce){.pj[open],.rip{animation:none}}"
+    "[data-motion=\"calm\"] .pj[open]{animation-name:fade}[data-motion=\"calm\"] .rip{display:none}"
   ].join("");
 
   function el(tag, cls, text) {
@@ -77,7 +76,7 @@
     style.textContent = CSS;
     document.head.appendChild(style);
     initProjects();
-    if (!reduceMQ.matches) initDrag();
+    initDrag();
   }
 
   /* ================= project cards ================= */

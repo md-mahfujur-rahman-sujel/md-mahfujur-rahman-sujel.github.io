@@ -1,6 +1,12 @@
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 
+/* content fades in, so contrast is only meaningful once the finite animations have ended */
+async function settled(page) {
+  await page.waitForTimeout(150);
+  await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running' || a.effect.getComputedTiming().endTime === Infinity));
+}
+
 const views = ['home', 'work', 'about', 'stats', 'contact'];
 const surfaces = [
   ['desktop', { width: 1280, height: 900 }],
@@ -74,6 +80,7 @@ for (const [surface, viewport] of surfaces) {
           const nav = surface === 'desktop' ? '.nav' : '.tabbar';
           await page.locator(`${nav} a[data-view="${id}"]`).click();
         }
+        await settled(page);
         const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
         expect(result.violations, `${theme} ${surface} ${id}`).toEqual([]);
       }

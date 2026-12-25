@@ -19,12 +19,12 @@
 <meta name="twitter:description" content="Computer Science &amp; Engineering student at East West University in Bangladesh, interested in software engineering, UI/UX and building useful products.">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <script>
-(function(){var d=document.documentElement,m=document.querySelector('meta[name="theme-color"]'),t=null;try{t=localStorage.getItem('sujel-theme')}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);d.className='js';if(m)m.content=t==='light'?'#D8E3FA':'#03060F';})();
+(function(){var d=document.documentElement,m=document.querySelector('meta[name="theme-color"]'),t=null;try{t=localStorage.getItem('sujel-theme')}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);d.className='js';var v=null;try{v=localStorage.getItem('sujel-motion')}catch(e){}if(v!=='full'&&v!=='calm')v=matchMedia('(prefers-reduced-motion: reduce)').matches?'calm':'full';d.setAttribute('data-motion',v);if(m)m.content=t==='light'?'#D8E3FA':'#03060F';})();
 </script>
-<link rel="stylesheet" href="assets/liquid.min.css">
-<script src="assets/liquid.min.js" defer></script>
-<script src="assets/motion.js" defer></script>
-<script src="assets/interact.js" defer></script>
+<link rel="stylesheet" href="assets/liquid.min.css?v=e2374ad4">
+<script src="assets/liquid.min.js?v=12fe3332" defer></script>
+<script src="assets/motion.js?v=b16618c0" defer></script>
+<script src="assets/interact.js?v=aa69f4f3" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Md Mahfujur Rahman Sujel","url":"https://md-mahfujur-rahman-sujel.github.io/","jobTitle":"Software engineering student","affiliation":{"@type":"CollegeOrUniversity","name":"East West University"},"sameAs":["https://github.com/md-mahfujur-rahman-sujel","https://linkedin.com/in/md-mahfujur-rahman-sujel"]}</script>
 </head>
 <body>
@@ -47,6 +47,7 @@
   </nav>
   <div class="top-actions">
     <button class="sound-toggle" type="button" aria-label="Sound effects" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4Z"/><path class="sw" d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="sx" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+    <button class="motion-toggle" type="button" aria-label="Full animations" aria-pressed="false" title="Full animations" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mo" d="M3 8c3-4 6 4 9 0s6 4 9 0M3 16c3-4 6 4 9 0s6 4 9 0"/><path class="mx" d="M3 8h18M3 16h18"/></svg></button>
     <button class="theme-toggle" type="button" aria-label="Switch to light theme" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></g><path class="i-moon" d="M20 14.2A8 8 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg></button>
     <a class="btn white sm" href="#contact" data-view="contact">Say hello</a>
   </div>
@@ -71,6 +72,7 @@
           <span class="chip glass">BSc CSE · East West University</span>
           <span class="chip glass">UI/UX · products</span>
         </div>
+        <p class="motion-note" hidden>Your device asks for less motion, so animations are gentle. <button type="button" data-motion-full>Play full animations</button></p>
       </div>
 
       <div class="stage" aria-hidden="true">

@@ -1,12 +1,10 @@
 /* motion.js — SUJEL.OS scroll choreography with GSAP + ScrollTrigger (self-hosted in assets/vendor).
    Loads only after the page is interactive, so it never touches first paint or the critical budget.
-   Everything here is transform-only and scrubbed to the scroll position. It is skipped entirely for
-   reduced motion and data saver, and the page is complete without it (no libraries, no errors). */
+   Everything here is transform-only and scrubbed to the scroll position. It runs only at the
+   "full" motion level (html[data-motion], see liquid.js), and the page is complete without it (no libraries, no errors). */
 (function () {
   "use strict";
-  if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var conn = navigator.connection;
-  if (conn && conn.saveData) return;
+  function full() { return document.documentElement.getAttribute("data-motion") !== "calm"; }
 
   function load(src, done) {
     var s = document.createElement("script");
@@ -22,8 +20,13 @@
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
 
-    /* matchMedia reverts every tween if the visitor turns on reduced motion while the page is open */
-    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", function () {
+    /* the context collects every tween, so switching to calm motion reverts them all */
+    var ctx = null;
+    function sync() {
+      if (full() && !ctx) ctx = gsap.context(build);
+      else if (!full() && ctx) { ctx.revert(); ctx = null; }
+    }
+    function build() {
       /* Home: the copy and the 3D stage drift apart at different speeds as you scroll past (depth, like a parallax hero).
          Transform only: no opacity or filter, so the glass tiles keep their backdrop blur. */
       var hero = { trigger: "#home", start: "top top", end: "bottom top", scrub: 0.6 };
@@ -65,7 +68,9 @@
         y: -10, ease: "none",
         scrollTrigger: { trigger: ".cc", start: "top bottom", end: "bottom bottom", scrub: true }
       });
-    });
+    }
+    sync();
+    window.addEventListener("sujel-motion", sync);
 
     /* live stats and fonts change section heights after load */
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
@@ -81,11 +86,12 @@
      load window protects first paint, TBT and the Lighthouse budgets. It is local files, so it is ready in a blink. */
   var started = false, EVENTS = ["scroll", "wheel", "touchstart", "keydown", "pointerdown"];
   function go() {
-    if (started) return;
+    if (started || !full()) return;
     started = true;
     EVENTS.forEach(function (n) { window.removeEventListener(n, go); });
     start();
   }
   EVENTS.forEach(function (n) { window.addEventListener(n, go, { passive: true }); });
+  window.addEventListener("sujel-motion", function () { if ((window.scrollY || 0) > 0) go(); }); /* switched to full while already scrolled */
   if ((window.scrollY || 0) > 0) go(); /* the browser restored a scroll position */
 })();

@@ -12,7 +12,9 @@
   var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   var fineMQ = window.matchMedia("(hover: hover) and (pointer: fine)");
   var wideMQ = window.matchMedia("(min-width: 901px)");
-  var reduced = function () { return reduceMQ.matches; };
+  /* Motion has two levels, set on <html data-motion> before first paint: "full", and "calm" (gentle fades and slow spins,
+     no parallax, zoom or tilt). A device that asks for reduced motion starts calm; the visitor's own choice always wins. */
+  var reduced = function () { return root.getAttribute("data-motion") === "calm"; };
   var themeToggle = document.querySelector(".theme-toggle");
 
   /* ---------------- light / dark theme ---------------- */
@@ -42,6 +44,40 @@
   }
   if (colorMQ.addEventListener) colorMQ.addEventListener("change", syncThemeToSystem);
   else if (colorMQ.addListener) colorMQ.addListener(syncThemeToSystem);
+
+  /* ---------------- motion level ---------------- */
+  var motionToggle = document.querySelector(".motion-toggle");
+  var motionNote = document.querySelector(".motion-note");
+  function savedMotion() {
+    try { var v = localStorage.getItem("sujel-motion"); return v === "full" || v === "calm" ? v : null; } catch (e) { return null; }
+  }
+  function applyMotion(level, save) {
+    if (save) { try { localStorage.setItem("sujel-motion", level); } catch (e) { /* storage may be blocked */ } }
+    root.setAttribute("data-motion", level);
+    if (motionToggle) motionToggle.setAttribute("aria-pressed", level === "full" ? "true" : "false");
+    if (motionNote) motionNote.hidden = save || level === "full" || !!savedMotion();
+    if (level === "calm") {
+      if (scene) scene.style.removeProperty("--sy");
+      var st = document.querySelector(".stage");
+      if (st) { st.style.removeProperty("--px"); st.style.removeProperty("--py"); }
+    }
+    window.dispatchEvent(new Event("sujel-motion")); /* motion.js starts or reverts the scroll effects */
+  }
+  function initMotion() {
+    applyMotion(reduced() ? "calm" : "full", false);
+    if (motionToggle) {
+      motionToggle.hidden = false;
+      motionToggle.addEventListener("click", function () { applyMotion(reduced() ? "full" : "calm", true); });
+    }
+    var play = document.querySelector("[data-motion-full]");
+    if (play) play.addEventListener("click", function () {
+      applyMotion("full", true);
+      if (motionToggle) motionToggle.focus({ preventScroll: true }); /* the pressed button has just been hidden */
+    });
+    var follow = function () { if (!savedMotion()) applyMotion(reduceMQ.matches ? "calm" : "full", false); };
+    if (reduceMQ.addEventListener) reduceMQ.addEventListener("change", follow);
+    else if (reduceMQ.addListener) reduceMQ.addListener(follow);
+  }
 
   var sections = {};
   VIEWS.forEach(function (id) { sections[id] = document.getElementById(id); });
@@ -113,10 +149,10 @@
       if (vh + y >= document.documentElement.scrollHeight - 4) id = VIEWS[VIEWS.length - 1];
       setCurrent(id);
 
-      if (scene && !reduced()) {
+      if (scene) {
         var max = Math.max(1, document.documentElement.scrollHeight - vh);
         var p = Math.min(1, y / max).toFixed(3);
-        scene.style.setProperty("--sy", p);
+        if (!reduced()) scene.style.setProperty("--sy", p);
         root.style.setProperty("--sp", p); /* drives the scroll-progress line */
       }
     });
@@ -203,7 +239,7 @@
       var raw = el.getAttribute("data-target");
       var target = Number(raw);
       /* no data-target yet (stats.json not loaded, or it failed): keep the number in the markup instead of counting it down to 0 */
-      if (raw === null || !isFinite(target) || reduced()) return;
+      if (raw === null || !isFinite(target)) return;
       var t0 = performance.now(), dur = 1100;
       (function tick(now) {
         var k = Math.min(1, (now - t0) / dur);
@@ -428,6 +464,7 @@
 
   /* ---------------- boot ---------------- */
   function boot() {
+    initMotion();
     initReveal();
     initSound();
     initReactor();

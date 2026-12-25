@@ -4,11 +4,13 @@ A static, one-page portfolio (Home, Work, About, Stats, Contact as sections of o
 
 ## Work locally
 
-Run `npm install` once, then `npm run dev` and open `http://localhost:8765`. Edit `assets/liquid.css` and `assets/liquid.js`, then run `npm run build:assets` to refresh the minified files used by the page. The same command copies GSAP and ScrollTrigger from `node_modules` into `assets/vendor/`.
+Run `npm install` once, then `npm run dev` and open `http://localhost:8765`. Edit `assets/liquid.css` and `assets/liquid.js`, then run `npm run build:assets` to refresh the minified files used by the page and the `?v=` hashes in `index.html` (run it after editing `motion.js` or `interact.js` too). The same command copies GSAP and ScrollTrigger from `node_modules` into `assets/vendor/`.
 
 ## Scroll motion
 
-`assets/motion.js` adds the GSAP scroll choreography. It loads after the page is interactive, is skipped for reduced motion and data saver, and the page works without it. **`assets/motion.js` and `assets/vendor/` must be committed**, because GitHub Pages serves them straight from the repository.
+`assets/motion.js` adds the GSAP scroll choreography. It loads on the first scroll or touch at the full motion level, and the page works without it.
+
+Motion has two levels, stored on `<html data-motion>`. **Full** is the default. **Calm** is used when the visitor's device asks for reduced motion: fades, glows and slow spins stay, while parallax, tilt and zoom are off. The wave button in the top bar switches level and remembers the choice. **`assets/motion.js` and `assets/vendor/` must be committed**, because GitHub Pages serves them straight from the repository.
 
 ## Interaction
 
