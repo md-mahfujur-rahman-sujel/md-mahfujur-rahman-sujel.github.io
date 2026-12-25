@@ -370,7 +370,7 @@
     var c = data.contributions || {};
     if (c.total != null) setStat("total", c.total);
     if (c.activeDays != null) setStat("active", c.activeDays);
-    if (c.currentStreak && c.currentStreak.days != null) setStat("streak", c.currentStreak.days);
+    if (c.longestStreak && c.longestStreak.days != null) setStat("longest", c.longestStreak.days);
     if (c.peak && c.peak.count != null) setStat("peak", c.peak.count);
     if (data.repos && data.repos.length) setStat("projects", data.repos.length);
     buildHeat(c.days);

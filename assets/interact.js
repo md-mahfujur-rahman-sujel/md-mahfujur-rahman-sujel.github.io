@@ -106,7 +106,7 @@
   /* Screenshots shown in the dialog, keyed by repo name (lower case). Files live in assets/projects/ and load only when a dialog opens.
      Add a line here after dropping a new image into that folder. Projects without an entry just show their 3D object. */
   var SHOTS = {
-    "apex-arcade": { src: "assets/projects/apex-arcade.webp", alt: "Apex Arcade logo: a cyan triangle app icon beside the wordmark", fit: "contain", bg: "#0B1226" },
+    "apex-arcade": { src: "assets/projects/apex-arcade-screen.webp", alt: "Apex Arcade home screen with game categories and a featured game" },
     "telelink": { src: "assets/projects/telelink.webp", alt: "TeleLink logo", fit: "contain", bg: "#0B1226" },
     "unrot": { src: "assets/projects/unrot.webp", alt: "Unrot logo with the tagline Take back your time", fit: "contain", bg: "#0B1226" },
     "oppzy": { src: "assets/projects/oppzy.webp", alt: "Oppzy logo with the tagline Where talent meets opportunity", fit: "contain", bg: "#0B1226" }

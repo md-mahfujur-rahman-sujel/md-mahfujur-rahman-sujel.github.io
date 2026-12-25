@@ -21,10 +21,10 @@
 <script>
 (function(){var d=document.documentElement,m=document.querySelector('meta[name="theme-color"]'),t=null;try{t=localStorage.getItem('sujel-theme')}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);d.className='js';var v=null;try{v=localStorage.getItem('sujel-motion')}catch(e){}if(v!=='full'&&v!=='calm')v=matchMedia('(prefers-reduced-motion: reduce)').matches?'calm':'full';d.setAttribute('data-motion',v);if(m)m.content=t==='light'?'#D8E3FA':'#03060F';})();
 </script>
-<link rel="stylesheet" href="assets/liquid.min.css?v=e2374ad4">
-<script src="assets/liquid.min.js?v=12fe3332" defer></script>
+<link rel="stylesheet" href="assets/liquid.min.css?v=42508431">
+<script src="assets/liquid.min.js?v=a7d67b89" defer></script>
 <script src="assets/motion.js?v=b16618c0" defer></script>
-<script src="assets/interact.js?v=aa69f4f3" defer></script>
+<script src="assets/interact.js?v=9eb400b2" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Md Mahfujur Rahman Sujel","url":"https://md-mahfujur-rahman-sujel.github.io/","jobTitle":"Software engineering student","affiliation":{"@type":"CollegeOrUniversity","name":"East West University"},"sameAs":["https://github.com/md-mahfujur-rahman-sujel","https://linkedin.com/in/md-mahfujur-rahman-sujel"]}</script>
 </head>
 <body>
@@ -47,7 +47,7 @@
   </nav>
   <div class="top-actions">
     <button class="sound-toggle" type="button" aria-label="Sound effects" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4Z"/><path class="sw" d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="sx" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
-    <button class="motion-toggle" type="button" aria-label="Full animations" aria-pressed="false" title="Full animations" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mo" d="M3 8c3-4 6 4 9 0s6 4 9 0M3 16c3-4 6 4 9 0s6 4 9 0"/><path class="mx" d="M3 8h18M3 16h18"/></svg></button>
+    <button class="motion-toggle" type="button" aria-label="Full animations" aria-pressed="false" title="Full animations" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mo" d="M3 8c3-4 6 4 9 0s6 4 9 0M3 16c3-4 6 4 9 0s6 4 9 0"/><path class="mx" d="M4.5 20.5 19.5 3.5"/></svg></button>
     <button class="theme-toggle" type="button" aria-label="Switch to light theme" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></g><path class="i-moon" d="M20 14.2A8 8 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg></button>
     <a class="btn white sm" href="#contact" data-view="contact">Say hello</a>
   </div>
@@ -113,11 +113,10 @@
 <i class="rx-orbit"></i><i class="rx-flash"></i><i class="rx-shock"></i>
         </div></div></div>
         <div class="obj o-orb" style="--d:14"><span class="float"><span class="globe"><i class="g-core"></i><span class="g-spin"><i class="g-m" style="--r:0deg"></i><i class="g-m" style="--r:30deg"></i><i class="g-m" style="--r:60deg"></i><i class="g-m" style="--r:90deg"></i><i class="g-m" style="--r:120deg"></i><i class="g-m" style="--r:150deg"></i><i class="g-l" style="--y:0;--k:1"></i><i class="g-l" style="--y:-43;--k:.82"></i><i class="g-l" style="--y:43;--k:.82"></i><b class="g-n" style="--a:20deg;--b:30deg"></b><b class="g-n" style="--a:80deg;--b:-28deg"></b><b class="g-n" style="--a:140deg;--b:12deg"></b><b class="g-n" style="--a:200deg;--b:40deg"></b><b class="g-n" style="--a:260deg;--b:-18deg"></b><b class="g-n" style="--a:320deg;--b:22deg"></b><b class="g-n" style="--a:50deg;--b:-50deg"></b></span></span></span></div>
-        <div class="obj o-s1" style="--d:22"><span class="float"><span class="mchip"><i class="mc-pins"></i><i class="mc-die"></i></span></span></div>
         <div class="obj o-s2" style="--d:18"><span class="float"><span class="hexchip"><span>&lt;/&gt;</span></span></span></div>
         <div class="obj o-ring" style="--d:16"><span class="float"><span class="hud"><i class="h-t"></i><i class="h-d"></i><i class="h-s"></i><i class="h-c"></i></span></span></div>
         <div class="obj o-t1" style="--d:20"><span class="float"><span class="tile glass"><b data-stat="projects">4</b><span class="label">projects</span></span></span></div>
-        <div class="obj o-t2" style="--d:12"><span class="float"><span class="tile glass"><b data-stat="streak">30</b><span class="label">day streak</span></span></span></div>
+        <div class="obj o-t2" style="--d:12"><span class="float"><span class="tile glass"><b>50</b><span class="label">games built</span></span></span></div>
       </div>
     </div>
   </section>
@@ -128,7 +127,7 @@
     <header class="head">
       <p class="label">Selected work</p>
       <h2 id="work-h">Four things I've built</h2>
-      <p class="lead">Open a project for the details, screenshots and its GitHub repository.</p>
+      <p class="lead">Open a project for the highlights, the tech behind it and its GitHub repository.</p>
     </header>
     <div class="cards">
       <a class="card glass tilt" href="https://github.com/md-mahfujur-rahman-sujel/TeleLink" target="_blank" rel="noopener noreferrer" style="--c1:#4FD8FF;--c2:#4C7DFF">
@@ -142,7 +141,7 @@
         <span class="ico glass go" aria-hidden="true">↗</span>
       </a>
       <a class="card glass tilt" href="https://github.com/md-mahfujur-rahman-sujel/Apex-Arcade" target="_blank" rel="noopener noreferrer" style="--c1:#D46BFF;--c2:#6C4CFF">
-        <span class="card-shot logo" style="--shot-bg:#0B1226"><img src="assets/projects/apex-arcade.webp" width="640" height="360" alt="" loading="lazy" decoding="async"></span>
+        <span class="card-shot"><img src="assets/projects/apex-arcade-screen.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span>
         <span class="card-body">
           <span class="tag">Web · game hub</span>
           <h3>Apex Arcade</h3>
@@ -185,7 +184,6 @@
         <p class="lead">I study Computer Science &amp; Engineering at <strong>East West University, Bangladesh</strong>. I'm interested in software engineering and UI/UX, and enjoy turning real problems into useful apps. I like the whole loop: understand the need, design the interface, then build and ship the product. Long term, I'm aiming to build products of my own through tech entrepreneurship.</p>
       </div>
       <aside class="panel glass" aria-labelledby="stack-h">
-        <i class="gem t g-nodes" aria-hidden="true" style="--c1:#D46BFF;--c2:#6C4CFF"><span class="w"><b class="o" style="--a:0deg;--t:6s"><i></i></b><b class="o" style="--a:60deg;--t:9s"><i></i></b><b class="o" style="--a:120deg;--t:12s"><i></i></b></span></i>
         <p class="label">Stack</p>
         <h3 id="stack-h">Tools in rotation</h3>
         <div class="group">
@@ -215,12 +213,11 @@
     <div class="stat-grid">
       <div class="stat glass"><span class="label">Contributions</span><b data-stat="total">151</b><span class="cap">last 12 months</span></div>
       <div class="stat glass"><span class="label">Active days</span><b data-stat="active">35</b><span class="cap">days with activity</span></div>
-      <div class="stat glass"><span class="label">Current streak</span><b data-stat="streak">30</b><span class="cap">days in a row</span></div>
+      <div class="stat glass"><span class="label">Longest streak</span><b data-stat="longest">31</b><span class="cap">days in a row</span></div>
       <div class="stat glass"><span class="label">Best day</span><b data-stat="peak">19</b><span class="cap">most in one day</span></div>
     </div>
     <div class="stats-2">
       <div class="panel glass">
-        <i class="gem t g-bars" aria-hidden="true" style="--c1:#5BF0C5;--c2:#2F8CFF"><span class="w"><b style="--i:0;--h:.55"></b><b style="--i:1;--h:.8"></b><b style="--i:2;--h:.65"></b><b style="--i:3;--h:1"></b></span></i>
         <p class="label">Contribution calendar</p>
         <h3>Last 12 months</h3>
         <div class="heat-wrap" tabindex="0" role="region" aria-label="Scrollable contribution calendar"><div class="heat" id="heat" role="img" aria-label="Contribution calendar for the last 12 months"></div></div>
@@ -231,7 +228,7 @@
       </div>
       <div class="panel glass">
         <p class="label">Recent activity</p>
-        <h3>Latest pushes</h3>
+        <h3>Latest by project</h3>
         <ul class="feed" id="feed">
           <li><span class="t">GIT</span><span class="s">Open GitHub</span><span></span><span class="r"><a href="https://github.com/md-mahfujur-rahman-sujel" target="_blank" rel="noopener noreferrer me">github.com/md-mahfujur-rahman-sujel</a></span></li>
         </ul>
